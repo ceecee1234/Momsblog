@@ -3,7 +3,7 @@ name: Under1 Monitor
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/4 * * * *'
+    - cron: '*/60 * * * *'
 
 permissions:
   contents: write
@@ -16,9 +16,11 @@ jobs:
   run-monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     defaults:
       run:
         working-directory: under1_wecom_mvp
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,7 +31,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
+          cache: pip
           cache-dependency-path: under1_wecom_mvp/requirements.txt
 
       - name: Install dependencies
@@ -42,11 +44,7 @@ jobs:
         run: |
           mkdir -p data
           if [ ! -f data/app.db ]; then
-            python - <<'PY'
-from app.store import Store
-Store('data/app.db')
-print('initialized data/app.db')
-PY
+            python -c "from app.store import Store; Store('data/app.db'); print('initialized data/app.db')"
           fi
           if [ ! -f configs/targets.yaml ]; then
             cp configs/targets.example.yaml configs/targets.yaml
@@ -75,5 +73,5 @@ PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/app.db
-          git commit -m "chore: update sent-items db [skip ci]"
+          git commit -m "chore: update sent-items db [skip ci]" || exit 0
           git push
