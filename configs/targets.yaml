@@ -1,0 +1,23 @@
+sources:
+  - name: mock
+    enabled: true
+    type: mock
+    path: data/sample_candidates.json
+
+  - name: jd_daily
+    enabled: false
+    type: jd
+    entry_url: https://example.com/jd/list
+    category: groceries
+
+  - name: taobao_daily
+    enabled: false
+    type: taobao
+    entry_url: https://example.com/taobao/list
+    category: groceries
+
+  - name: pdd_daily
+    enabled: false
+    type: pinduoduo
+    entry_url: https://example.com/pdd/list
+    category: groceries

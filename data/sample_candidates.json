@@ -1,0 +1,50 @@
+[
+  {
+    "platform": "jd",
+    "item_id": "10001",
+    "title": "抽纸4包家用便携装",
+    "url": "https://example.com/jd/10001",
+    "store_name": "某某旗舰店",
+    "list_price": 3.9,
+    "final_price": 0.89,
+    "shipping_fee": 0,
+    "currency": "CNY",
+    "stock_status": "in_stock",
+    "is_new_user_only": false,
+    "is_membership_only": false,
+    "is_region_locked": false,
+    "tags": ["纸品", "日用"]
+  },
+  {
+    "platform": "taobao",
+    "item_id": "20001",
+    "title": "新客专享棉签100支",
+    "url": "https://example.com/tb/20001",
+    "store_name": "某某百货",
+    "list_price": 2.9,
+    "final_price": 0.49,
+    "shipping_fee": 0,
+    "currency": "CNY",
+    "stock_status": "in_stock",
+    "is_new_user_only": true,
+    "is_membership_only": false,
+    "is_region_locked": false,
+    "tags": ["棉签", "个护"]
+  },
+  {
+    "platform": "pinduoduo",
+    "item_id": "30001",
+    "title": "垃圾袋家用小号",
+    "url": "https://example.com/pdd/30001",
+    "store_name": "某某家居店",
+    "list_price": 1.99,
+    "final_price": 0.99,
+    "shipping_fee": 2,
+    "currency": "CNY",
+    "stock_status": "in_stock",
+    "is_new_user_only": false,
+    "is_membership_only": false,
+    "is_region_locked": false,
+    "tags": ["垃圾袋", "家居"]
+  }
+]
